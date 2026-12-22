@@ -1583,7 +1583,7 @@ const DEFAULT_TC = [
 
 const DEFAULT_NOTES = [
   'Sylvan 30 years for Kitchen and 21 years BWP 710 for other areas will be Provided.',
-  'Hardware Hinges "Hettich Brand" Total House Soft closing will be Provided.',
+  'Hardware Hinges "Nimmi Brand" Total House Soft closing will be Provided.',
   'Kitchen Tandem Baskets will be Provided Hettich brand.',
   'All civil works, granite & tiles will be extra costing.',
   'All electrical fittings and accessories not included in above quotation.',
