@@ -5,6 +5,7 @@ import { calcRateDiscountTotal } from '../utils/roomData'; // ADDED: Discounted 
 import { getBranchDetails } from '../utils/branchDetails'; // ADDED: branch-wise address + bank
 import { hasVersions, versionLabel, fmtVDate, fmtVAmt } from '../utils/versionInfo'; // ADDED: version + revision history
 import { SERVICE_KEYS, SERVICE_DEFS, isSectionsFormat } from '../utils/interiorServices'; // ADDED: Interior Services
+import { FIXED_SM_PHONE } from '../utils/fixedPhone'; // ADDED: fixed Site Manager numbers
 
 const API_BASE = (process.env.REACT_APP_API_URL || 'http://localhost:5001/api').trim();
 const LOGO_URL = `${API_BASE}/logo.png`;
@@ -330,7 +331,7 @@ export function QuotationPDF({ data }) {
   const payStages = rawPayStages.map(r => typeof r === 'string' ? {stage:r,amount:'',notes:''} : {stage:r.stage||'',amount:r.amount||'',notes:r.notes||''});
   const smName  = data.site_manager_name        || '';
   const smDesig = data.site_manager_designation || 'Site Manager';
-  const smPhone = data.site_manager_phone       || '';
+  const smPhone = FIXED_SM_PHONE; // CHANGED: always the two fixed numbers (was: data.site_manager_phone || '')
   const invoiceDate = dateStr(data.created_at);
   const quotationId = data.quotation_id || data.id || '';
   const validDate   = dateStr(new Date(new Date(data.created_at || Date.now()).getTime() + 30*24*60*60*1000));

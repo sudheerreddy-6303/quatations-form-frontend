@@ -6,6 +6,7 @@ import { calcRateDiscountTotal } from './roomData'; // ADDED: Discounted Rate to
 import { getBranchDetails } from './branchDetails'; // ADDED: branch-wise address + bank
 import { hasVersions, versionLabel, fmtVDate, fmtVAmt } from './versionInfo'; // ADDED: version + revision history
 import { isSectionsFormat } from './interiorServices'; // ADDED: Interior Services
+import { FIXED_SM_PHONE } from './fixedPhone'; // ADDED: fixed Site Manager numbers
 
 const API_BASE = (process.env.REACT_APP_API_URL || 'http://localhost:5001/api').trim();
 const LOGO_URL = `${API_BASE}/logo.png`;
@@ -222,7 +223,7 @@ export function printQuotation(data, transactions=[]) {
 
   const smName   = data.site_manager_name || '';
   const smDesig  = data.site_manager_designation || 'Site Manager';
-  const smPhone  = data.site_manager_phone || '';
+  const smPhone  = FIXED_SM_PHONE; // CHANGED: always the two fixed numbers (was: data.site_manager_phone || '')
   const smBranch = data.site_manager_branch || '';
   const branchInfo = getBranchDetails(smBranch); // ADDED: branch-wise address + bank
 

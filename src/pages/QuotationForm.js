@@ -37,6 +37,9 @@ const DEFAULT_TC = [
   'Any changes to the design or materials requested after payment will incur additional costs.',
 ];
 
+// ADDED: Site Manager phone is fixed — these two numbers are always used (not editable)
+const FIXED_SM_PHONE = '9000700930, 7207700930';
+
 const DEFAULT_NOTES = [
   'Sylvan 30 years for Kitchen and 21 years BWP 710 for other areas will be Provided.',
   'Hardware Hinges "Nimmi Brand" Total House Soft closing will be Provided.',
@@ -835,7 +838,7 @@ export default function QuotationForm({ user }) {
         floor_plan: floorPlanB64 ? { name: floorPlan.name, data: floorPlanB64 } : null,
         plan_2d: plan2DB64 ? { name: plan2D.name, data: plan2DB64 } : null,
         plan_3d: plan3DB64 ? { name: plan3D.name, data: plan3DB64 } : null,
-        site_manager_name: smName, site_manager_phone: smPhone,
+        site_manager_name: smName, site_manager_phone: FIXED_SM_PHONE /* CHANGED: fixed numbers */,
         site_manager_designation: smDesignation, site_manager_branch: smBranch,
         project_start_date: projectStartDate || null,
         project_end_date:   projectEndDate   || null,
@@ -1088,7 +1091,8 @@ export default function QuotationForm({ user }) {
             </div>
             <div className="field-group">
               <label className="field-label">Phone Number</label>
-              <input className="field-input" placeholder="9000700910" value={smPhone} onChange={e => setSmPhone(e.target.value)} />
+              {false && <input className="field-input" placeholder="9000700910" value={smPhone} onChange={e => setSmPhone(e.target.value)} />}
+              <input className="field-input" value={FIXED_SM_PHONE} readOnly title="Fixed company numbers" style={{ background: '#F3F4F6', color: '#374151', cursor: 'not-allowed', fontWeight: 600 }} />{/* ADDED: fixed numbers, not editable */}
             </div>
             <div className="field-group">
               <label className="field-label">Designation</label>

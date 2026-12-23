@@ -1581,6 +1581,9 @@ const DEFAULT_TC = [
   'Any changes to the design or materials requested after payment will incur additional costs.',
 ];
 
+// ADDED: Site Manager phone is fixed — these two numbers are always used (not editable)
+const FIXED_SM_PHONE = '9000700930, 7207700930';
+
 const DEFAULT_NOTES = [
   'Sylvan 30 years for Kitchen and 21 years BWP 710 for other areas will be Provided.',
   'Hardware Hinges "Nimmi Brand" Total House Soft closing will be Provided.',
@@ -2818,7 +2821,7 @@ function ViewModal({ data, onClose, onDelete, canDelete = true }) {
 
   const smName  = data.site_manager_name || '';
   const smDesig = data.site_manager_designation || 'Site Manager';
-  const smPhone = data.site_manager_phone || '';
+  const smPhone = FIXED_SM_PHONE; // CHANGED: View always shows the two fixed numbers (was: data.site_manager_phone || '')
   const createdAt   = new Date(data.created_at);
   const invoiceDate = createdAt.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
   const validDate   = new Date(createdAt.getTime()+30*24*60*60*1000).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
@@ -3531,7 +3534,7 @@ function EditModal({ data, onClose, onSaved, onDelete, canDelete = true }) {
         customer_alt_phone: clientAltPhone, full_address: fullAddress,
         pincode, villa_number: villaNumber, site_name: siteName,
         location, mobile: clientPhone, project_type: projectType,
-        site_manager_name: smName, site_manager_phone: smPhone,
+        site_manager_name: smName, site_manager_phone: FIXED_SM_PHONE /* CHANGED: fixed numbers */,
         site_manager_designation: smDesignation, site_manager_branch: smBranch,
         project_start_date: projectStartDate || null,
         project_end_date:   projectEndDate   || null,
@@ -3700,7 +3703,8 @@ function EditModal({ data, onClose, onSaved, onDelete, canDelete = true }) {
               </div>
               <div className="field-group">
                 <label className="field-label">Phone Number</label>
-                <input className="field-input" placeholder="9000700910" value={smPhone} onChange={e=>setSmPhone(e.target.value)} />
+                {false && <input className="field-input" placeholder="9000700910" value={smPhone} onChange={e=>setSmPhone(e.target.value)} />}
+                <input className="field-input" value={FIXED_SM_PHONE} readOnly title="Fixed company numbers" style={{background:'#F3F4F6',color:'#374151',cursor:'not-allowed',fontWeight:600}} />{/* ADDED: fixed numbers, not editable */}
               </div>
               <div className="field-group">
                 <label className="field-label">Designation</label>

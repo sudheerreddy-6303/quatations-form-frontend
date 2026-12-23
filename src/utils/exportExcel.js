@@ -7,6 +7,7 @@ import { calcArea, calcTotal, calcRateDiscountTotal } from './roomData';
 import { SERVICE_KEYS, isServiceKey } from './interiorServices';
 import { versionLabel } from './versionInfo';
 import { getBranchDetails, BRANCH_DETAILS } from './branchDetails';
+import { FIXED_SM_PHONE } from './fixedPhone'; // fixed Site Manager numbers
 
 const parseObj = (v, d = {}) => { if (typeof v === 'string' && v) { try { return JSON.parse(v); } catch { return d; } } return v || d; };
 const num = (v) => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
@@ -63,7 +64,7 @@ export const buildQuotationWorkbook = (ExcelJS, data) => {
   // ── Client / Site manager ──
   const info = [
     ['Client', data.customer_name, 'Site Manager', data.site_manager_name],
-    ['Phone', [data.customer_phone, data.customer_alt_phone].filter(Boolean).join(' / '), 'Phone', data.site_manager_phone],
+    ['Phone', [data.customer_phone, data.customer_alt_phone].filter(Boolean).join(' / '), 'Phone', FIXED_SM_PHONE],
     ['Site / Villa', [data.site_name, data.villa_number].filter(Boolean).join(' · '), 'Branch', data.site_manager_branch],
     ['Location', [data.location, data.full_address, data.pincode].filter(Boolean).join(', '), 'Project Type', data.project_type],
   ];
